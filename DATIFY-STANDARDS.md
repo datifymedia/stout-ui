@@ -29,9 +29,10 @@ its `@stout/ui` pin. Dylan + Matt own changes to this file.
 ## 3. Time
 
 - Store timestamps as **UTC DATETIME**. Column names end in `_at`.
-- The **business day is America/Chicago (Central)**. Convert UTC to Central
-  before grouping anything by day.
-- On screen, show times in Central with the label, e.g. "2:45 PM CT".
+- The **business day is America/New_York (Eastern)**. Convert UTC to Eastern
+  before grouping anything by day. Ventrix lead times and CAKE reports are
+  both Eastern, so one zone lines the sources up day for day.
+- On screen, show times in Eastern with the label, e.g. "2:45 PM ET".
 
 ## 4. Multi-advertiser
 
