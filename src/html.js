@@ -151,7 +151,7 @@ function renderDemo() {
       mark: 'Orbit',
       logoHtml: logo,
       subtitle: 'October lead sales',
-      asideHtml: `<p class="brand-sub">Last pulled from Ventrix 2:45 PM CT</p>${statusDot('good', 'Up to date')}`,
+      asideHtml: `<p class="brand-sub">Last pulled from Ventrix 2:45 PM ET</p>${statusDot('good', 'Up to date')}`,
     })}
     ${card(metricCard({ label: 'Expected payment from Ventrix', value: '$12,400', detail: 'We sold $18,000 in leads. Ventrix has returned $5,600 so far.' }))}
     ${metricCard({ label: 'Returns so far', value: '$640', detail: '4 leads returned', size: 'title' })}
@@ -160,7 +160,7 @@ function renderDemo() {
     ${statusChip('broken', 'Over budget')}
     ${statusDot('good', 'Up to date')}
     ${statusDot('watch', 'Not updated in 1h 12m')}
-    ${statusDot('broken', 'No pull since 9:17 AM CT')}
+    ${statusDot('broken', 'No pull since 9:17 AM ET')}
     ${button('Pull now')}
     ${button('See run log', { quiet: true })}
     ${button('Unavailable', { disabled: true })}
