@@ -6,12 +6,12 @@ import { frame, toolbar, initials, SECTIONS } from '../src/frame.js';
 
 const user = { name: 'Dylan', menu: [{ label: 'Settings', href: '/settings' }], signOutAction: '/logout' };
 
-test('the side menu holds the nine sections in order, the active one marked', () => {
+test('the side menu holds the ten sections in order, the active one marked', () => {
   const html = frame({ active: 'offers', kind: 'management', user, body: '<p>hi</p>' });
-  assert.deepEqual(SECTIONS.map((s) => s.label), ['Dashboard', 'Publishers', 'Offers', 'Leads', 'Advertisers', 'Reports', 'Money', 'Orchestrator', 'Team']);
+  assert.deepEqual(SECTIONS.map((s) => s.label), ['Dashboard', 'Build', 'Publishers', 'Offers', 'Leads', 'Advertisers', 'Reports', 'Money', 'Orchestrator', 'Team']);
   const links = [...html.matchAll(/<a class="frame-section" href="([^"]+)"( aria-current="page")?>(<svg[^>]*>.*?<\/svg>)<span class="frame-section-label">([^<]+)<\/span><\/a>/g)]
     .map(([, href, current, svg, label]) => [null, href, current, label, svg]);
-  assert.equal(links.length, 9);
+  assert.equal(links.length, 10);
   assert.deepEqual(links.map((m) => m[3]), SECTIONS.map((s) => s.label));
   assert.equal(links.filter((m) => m[2]).length, 1);
   assert.equal(links.find((m) => m[2])[3], 'Offers');
@@ -103,7 +103,7 @@ test('tokens.css defines what frame.css needs', () => {
 test('hidden: a product can leave sections without a screen out of the menu; the active one always shows', () => {
   const html = frame({ active: 'advertisers', kind: 'stats', hidden: ['leads', 'money', 'outreach'] });
   const labels = [...html.matchAll(/<span class="frame-section-label">([^<]+)<\/span>/g)].map((m) => m[1]);
-  assert.deepEqual(labels, ['Dashboard', 'Publishers', 'Offers', 'Advertisers', 'Reports', 'Team']);
+  assert.deepEqual(labels, ['Dashboard', 'Build', 'Publishers', 'Offers', 'Advertisers', 'Reports', 'Team']);
   const stillActive = frame({ active: 'money', kind: 'stats', hidden: ['money'] });
   assert.match(stillActive, /aria-current="page"><svg[^>]*>.*?<\/svg><span class="frame-section-label">Money</);
   assert.throws(() => frame({ active: 'team', kind: 'tools', hidden: ['nope'] }), /Unknown section to hide/);

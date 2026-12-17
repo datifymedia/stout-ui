@@ -4,7 +4,7 @@
 //
 // DATIFY-STANDARDS.md §9 "Suite": one 56px white bar with a 2px ink rule.
 // Left: the Datify name. Middle: the command bar. Right: Ask Vega and the
-// account menu. The side menu holds the nine sections in a fixed order.
+// account menu. The side menu holds the ten sections in a fixed order.
 // Every screen is one of three kinds — stats, tools, management — carried as
 // a data attribute so a product can style or test by kind without new CSS.
 import { escapeHtml } from './html.js';
@@ -14,6 +14,7 @@ import { escapeHtml } from './html.js';
 const PERSON = '<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>';
 const ICON_PATHS = {
   dashboard: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/>',
+  build: '<path d="M3 21h18"/><path d="M5 21V11h5v10"/><path d="M14 21V4h5v17"/>',
   publishers: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/>',
   offers: '<path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   leads: PERSON,
@@ -33,6 +34,7 @@ function icon(name, size = 20, cls = 'frame-icon') {
 
 export const SECTIONS = [
   { key: 'dashboard', label: 'Dashboard' },
+  { key: 'build', label: 'Build' },
   { key: 'publishers', label: 'Publishers' },
   { key: 'offers', label: 'Offers' },
   { key: 'leads', label: 'Leads' },
