@@ -20,7 +20,7 @@ test('the side menu holds the ten sections in order, the active one marked', () 
   for (const [, , , , svg] of links) {
     assert.match(svg, /^<svg class="frame-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1\.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/);
   }
-  assert.equal(new Set(links.map((m) => m[4])).size, 9, 'one distinct icon per section');
+  assert.equal(new Set(links.map((m) => m[4])).size, 10, 'one distinct icon per section');
 });
 
 test('products place sections where they live; the bar has brand, command bar, Ask Vega, account menu', () => {
